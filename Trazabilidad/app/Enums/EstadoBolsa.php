@@ -14,6 +14,7 @@ enum EstadoBolsa: string
     case DESPACHADA = 'DESPACHADA';
     case RETIRADA_POR_DGM = 'RETIRADA_POR_DGM';
     case TRATADA_DISPOSICION_FINAL = 'TRATADA_DISPOSICION_FINAL';
+    case CON_INCIDENCIA = 'CON_INCIDENCIA';
 
     /**
      * Etiqueta legible para mostrar en vistas, badges y reportes.
@@ -31,6 +32,7 @@ enum EstadoBolsa: string
             self::DESPACHADA => 'Despachada',
             self::RETIRADA_POR_DGM => 'Retirada por DGM',
             self::TRATADA_DISPOSICION_FINAL => 'Tratada / Disposición Final',
+            self::CON_INCIDENCIA => 'Con Incidencia',
         };
     }
 
@@ -58,6 +60,7 @@ enum EstadoBolsa: string
     public static function utilizadas(): array
     {
         return [
+            self::ENTREGADA_A_SERVICIO->value,
             self::UTILIZADA->value,
             self::INGRESADA_AL_DEPOSITO->value,
             self::PESADA->value,
