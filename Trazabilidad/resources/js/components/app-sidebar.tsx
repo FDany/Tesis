@@ -19,7 +19,8 @@ import {
     ShieldCheck,
     Truck,
     Users,
-    ClipboardList
+    ClipboardList,
+    Boxes
 } from 'lucide-react';
 
 import AppLogo from '@/components/app-logo';
@@ -146,12 +147,12 @@ const navItems: AppNavItem[] = [
         icon: ClipboardList,
         permission: 'listar auditorias'
     },
-    // {
-    //     title: 'Configuración',
-    //     href: '/configuracion',
-    //     icon: Settings,
-    //     adminOnly: true,
-    // },
+    {
+        title: 'Stock de Bolsas',
+        href: '/stock-bolsas',
+        icon: Boxes,
+        permission: 'listar bolsas',
+    },
 ];
 
 const footerNavItems: NavItem[] = [];

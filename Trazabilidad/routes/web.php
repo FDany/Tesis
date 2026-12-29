@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DepositoController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\AuditoriaController;
+use App\Http\Controllers\StockBolsaController;
+
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -111,6 +113,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     //Modulo Auditorias
     Route::get('/auditorias', [AuditoriaController::class, 'index'])
         ->name('auditorias.index');
+
+    Route::get('/stock-bolsas', [StockBolsaController::class, 'index'])
+        ->name('stock-bolsas.index');
 });
 
 require __DIR__ . '/settings.php';
