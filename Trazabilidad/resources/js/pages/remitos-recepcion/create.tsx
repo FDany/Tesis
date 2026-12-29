@@ -82,23 +82,30 @@ export default function Crear({ tiposBolsa, tamanios }: CrearProps) {
             return;
         }
 
-        if (cantidad !== Number(formulario.cantidad_declarada)) {
-            setError(
-                `La cantidad declarada (${formulario.cantidad_declarada}) no coincide con el rango de códigos (${cantidad})`,
-            );
-            return;
-        }
-  
+        // if (cantidad !== Number(formulario.cantidad_declarada)) {
+        //     setError(
+        //         `La cantidad declarada (${formulario.cantidad_declarada}) no coincide con el rango de códigos (${cantidad})`,
+        //     );
+        //     return;
+        // }
+
         setError('');
         setErrorBolsa('');
 
-        const prefijo = inicio[1].padStart(4, '0');
+        const prefijo = inicio[0].padStart(4, '0');
         const bolsas = Array.from({ length: cantidad }, (_, index) => ({
             codigo_barra:
                 prefijo + String(numeroInicio + index).padStart(9, '0'),
         }));
 
-        setVistaPrevia({ remito: { ...formulario }, bolsas });
+        // setVistaPrevia({ remito: { ...formulario }, bolsas });
+        setVistaPrevia({
+            remito: {
+                ...formulario,
+                cantidad_declarada: String(cantidad),
+            },
+            bolsas,
+        });
     };
 
 
@@ -225,7 +232,7 @@ export default function Crear({ tiposBolsa, tamanios }: CrearProps) {
                                     </Select>
                                 </div>
 
-                                <div className="space-y-2">
+                                {/* <div className="space-y-2">
                                     <Label htmlFor="cantidad_declarada">Cantidad declarada</Label>
                                     <Input
                                         id="cantidad_declarada"
@@ -237,7 +244,7 @@ export default function Crear({ tiposBolsa, tamanios }: CrearProps) {
                                             setFormulario({ ...formulario, cantidad_declarada: e.target.value })
                                         }
                                     />
-                                </div>
+                                </div> */}
 
                                 <div className="space-y-2">
                                     <Label htmlFor="codigo_inicio">Código inicial</Label>
@@ -359,6 +366,8 @@ export default function Crear({ tiposBolsa, tamanios }: CrearProps) {
                                     )?.nombre ?? '—'}
                                 </span>
 
+                                <span>Estado inicial: {ESTADO_BOLSA_LABELS.RECIBIDA}</span>
+
                                 <span className="flex items-center gap-2">
                                     Tipo:
                                     {tipoBolsaSeleccionado ? (
@@ -379,39 +388,28 @@ export default function Crear({ tiposBolsa, tamanios }: CrearProps) {
                         </section>
 
                         {vistaPrevia.bolsas.length > 0 && (
-                            <section className="space-y-4 rounded-md border p-4">
-                                <h2 className="text-lg font-semibold">
-                                    Bolsas generadas ({vistaPrevia.bolsas.length})
-                                </h2>
+                            <section className="space-y-3 rounded-md border p-4">
+                                <div className="flex items-center justify-between">
+                                    <h2 className="text-lg font-semibold">
+                                        Códigos generados ({vistaPrevia.bolsas.length})
+                                    </h2>
+                                    <span className="text-xs text-muted-foreground">
+                                        Estado inicial: {ESTADO_BOLSA_LABELS.RECIBIDA}
+                                    </span>
+                                </div>
 
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Código de bolsa</TableHead>
-                                            <TableHead>Tipo</TableHead>
-                                            <TableHead>Tamaño</TableHead>
-                                            <TableHead>Estado</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
+                                <div className="max-h-64 overflow-y-auto rounded-md border bg-muted/30 p-3">
+                                    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                                         {vistaPrevia.bolsas.map((bolsa) => (
-                                            <TableRow key={bolsa.codigo_barra}>
-                                                <TableCell>{bolsa.codigo_barra}</TableCell>
-                                                <TableCell>
-                                                    {tiposBolsa.find(
-                                                        (tipo) => String(tipo.id) === vistaPrevia.remito.tipo_bolsa_id,
-                                                    )?.tipo_residuo ?? '—'}
-                                                </TableCell>
-                                                <TableCell>
-                                                    {tamanios.find(
-                                                        (tamanio) => String(tamanio.id) === vistaPrevia.remito.tamanio_id,
-                                                    )?.nombre ?? '—'}
-                                                </TableCell>
-                                                <TableCell>{ESTADO_BOLSA_LABELS.RECIBIDA}</TableCell>
-                                            </TableRow>
+                                            <li
+                                                key={bolsa.codigo_barra}
+                                                className="rounded border bg-background px-2.5 py-1.5 text-center font-mono text-sm"
+                                            >
+                                                {bolsa.codigo_barra}
+                                            </li>
                                         ))}
-                                    </TableBody>
-                                </Table>
+                                    </ul>
+                                </div>
                             </section>
                         )}
 
