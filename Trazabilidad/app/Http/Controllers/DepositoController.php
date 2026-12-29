@@ -149,6 +149,8 @@ class DepositoController extends Controller
             $bolsa->update([
                 'peso' => $validated['peso'],
                 'estado' => EstadoBolsa::PESADA->value,
+                'fecha_pesaje' => $fechaPesaje,
+                'pesa_usuario_id' => $usuarioId,
             ]);
 
             AuditoriaService::registrar(
